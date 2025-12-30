@@ -1,0 +1,205 @@
+<div class="new-agreement-container">
+  <div class="page-header">
+    <h2><i class="fas fa-file-plus"></i> Create New Agreement</h2>
+    <p>Create a rental agreement with your tenant</p>
+  </div>
+
+  <div class="agreement-form-card">
+    <div class="alert alert-success" *ngIf="successMessage">
+      <i class="fas fa-check-circle"></i>
+      {{ successMessage }}
+    </div>
+    
+    <div class="alert alert-danger" *ngIf="errorMessage">
+      <i class="fas fa-exclamation-triangle"></i>
+      {{ errorMessage }}
+    </div>
+
+    <form [formGroup]="agreementForm" (ngSubmit)="onSubmit()">
+      <!-- Property Selection -->
+      <div class="form-section">
+        <h4><i class="fas fa-building"></i> Property Details</h4>
+        <div class="row">
+          <div class="col-md-12">
+            <div class="form-group">
+              <label for="propertyId">Select Property *</label>
+              <select 
+                id="propertyId"
+                class="form-control" 
+                formControlName="propertyId"
+                [class.is-invalid]="agreementForm.get('propertyId')?.invalid && agreementForm.get('propertyId')?.touched">
+                <option value="">Choose a property</option>
+                <option *ngFor="let property of properties" [value]="property.id">
+                  {{ property.title }} - {{ property.city }}
+                </option>
+              </select>
+              <div class="invalid-feedback" *ngIf="agreementForm.get('propertyId')?.invalid && agreementForm.get('propertyId')?.touched">
+                Please select a property
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tenant Information -->
+      <div class="form-section">
+        <h4><i class="fas fa-user"></i> Tenant Information</h4>
+        <div class="row">
+          <div class="col-md-6">
+            <div class="form-group">
+              <label for="tenantName">Tenant Name *</label>
+              <input 
+                type="text" 
+                id="tenantName"
+                class="form-control" 
+                formControlName="tenantName"
+                placeholder="Enter tenant's full name"
+                [class.is-invalid]="agreementForm.get('tenantName')?.invalid && agreementForm.get('tenantName')?.touched">
+              <div class="invalid-feedback" *ngIf="agreementForm.get('tenantName')?.invalid && agreementForm.get('tenantName')?.touched">
+                Tenant name is required (minimum 2 characters)
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-group">
+              <label for="tenantEmail">Tenant Email *</label>
+              <input 
+                type="email" 
+                id="tenantEmail"
+                class="form-control" 
+                formControlName="tenantEmail"
+                placeholder="Enter tenant's email"
+                [class.is-invalid]="agreementForm.get('tenantEmail')?.invalid && agreementForm.get('tenantEmail')?.touched">
+              <div class="invalid-feedback" *ngIf="agreementForm.get('tenantEmail')?.invalid && agreementForm.get('tenantEmail')?.touched">
+                Please enter a valid email address
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-group">
+              <label for="tenantPhone">Tenant Phone *</label>
+              <input 
+                type="tel" 
+                id="tenantPhone"
+                class="form-control" 
+                formControlName="tenantPhone"
+                placeholder="Enter 10-digit mobile number"
+                [class.is-invalid]="agreementForm.get('tenantPhone')?.invalid && agreementForm.get('tenantPhone')?.touched">
+              <div class="invalid-feedback" *ngIf="agreementForm.get('tenantPhone')?.invalid && agreementForm.get('tenantPhone')?.touched">
+                Please enter a valid 10-digit mobile number
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Financial Details -->
+      <div class="form-section">
+        <h4><i class="fas fa-rupee-sign"></i> Financial Details</h4>
+        <div class="row">
+          <div class="col-md-6">
+            <div class="form-group">
+              <label for="monthlyRent">Monthly Rent (₹) *</label>
+              <input 
+                type="number" 
+                id="monthlyRent"
+                class="form-control" 
+                formControlName="monthlyRent"
+                placeholder="Enter monthly rent amount"
+                [class.is-invalid]="agreementForm.get('monthlyRent')?.invalid && agreementForm.get('monthlyRent')?.touched">
+              <div class="invalid-feedback" *ngIf="agreementForm.get('monthlyRent')?.invalid && agreementForm.get('monthlyRent')?.touched">
+                Monthly rent must be at least ₹1,000
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-group">
+              <label for="securityDeposit">Security Deposit (₹) *</label>
+              <input 
+                type="number" 
+                id="securityDeposit"
+                class="form-control" 
+                formControlName="securityDeposit"
+                placeholder="Enter security deposit amount"
+                [class.is-invalid]="agreementForm.get('securityDeposit')?.invalid && agreementForm.get('securityDeposit')?.touched">
+              <div class="invalid-feedback" *ngIf="agreementForm.get('securityDeposit')?.invalid && agreementForm.get('securityDeposit')?.touched">
+                Security deposit is required
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Agreement Duration -->
+      <div class="form-section">
+        <h4><i class="fas fa-calendar"></i> Agreement Duration</h4>
+        <div class="row">
+          <div class="col-md-6">
+            <div class="form-group">
+              <label for="startDate">Start Date *</label>
+              <input 
+                type="date" 
+                id="startDate"
+                class="form-control" 
+                formControlName="startDate"
+                [class.is-invalid]="agreementForm.get('startDate')?.invalid && agreementForm.get('startDate')?.touched">
+              <div class="invalid-feedback" *ngIf="agreementForm.get('startDate')?.invalid && agreementForm.get('startDate')?.touched">
+                Start date is required
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-group">
+              <label for="endDate">End Date *</label>
+              <input 
+                type="date" 
+                id="endDate"
+                class="form-control" 
+                formControlName="endDate"
+                [class.is-invalid]="agreementForm.get('endDate')?.invalid && agreementForm.get('endDate')?.touched">
+              <div class="invalid-feedback" *ngIf="agreementForm.get('endDate')?.invalid && agreementForm.get('endDate')?.touched">
+                End date is required
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Terms and Conditions -->
+      <div class="form-section">
+        <h4><i class="fas fa-file-alt"></i> Terms and Conditions</h4>
+        <div class="form-group">
+          <label for="terms">Agreement Terms *</label>
+          <textarea 
+            id="terms"
+            class="form-control" 
+            formControlName="terms"
+            rows="6"
+            placeholder="Enter the terms and conditions of the rental agreement..."
+            [class.is-invalid]="agreementForm.get('terms')?.invalid && agreementForm.get('terms')?.touched"></textarea>
+          <div class="invalid-feedback" *ngIf="agreementForm.get('terms')?.invalid && agreementForm.get('terms')?.touched">
+            Terms and conditions are required (minimum 50 characters)
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Actions -->
+      <div class="form-actions">
+        <button 
+          type="button" 
+          class="btn btn-secondary me-3" 
+          (click)="onCancel()">
+          <i class="fas fa-times"></i> Cancel
+        </button>
+        <button 
+          type="submit" 
+          class="btn btn-primary" 
+          [disabled]="agreementForm.invalid || isLoading">
+          <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2"></span>
+          <i *ngIf="!isLoading" class="fas fa-save me-2"></i>
+          {{ isLoading ? 'Creating...' : 'Create Agreement' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

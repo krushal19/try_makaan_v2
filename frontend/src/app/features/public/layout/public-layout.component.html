@@ -1,0 +1,80 @@
+<div class="public-layout">
+  <!-- Navigation -->
+  <app-navbar [currentUser]="currentUser"></app-navbar>
+  
+  <!-- Main Content -->
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+  
+  <!-- Footer -->
+  <footer class="footer bg-dark text-white py-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 mb-4">
+          <div class="d-flex align-items-center mb-3">
+            <img src="assets/makaan/images/icons/icon-deal.png" alt="Makaan" style="width: 40px; height: 40px;" class="me-3">
+            <h5 class="text-primary mb-0">Makaan</h5>
+          </div>
+          <p class="text-light">Your trusted partner in finding the perfect property in India. We connect buyers, sellers, and renters with the best real estate opportunities.</p>
+          <div class="social-links">
+            <a href="#" class="text-light me-3"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="text-light me-3"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="text-light me-3"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="text-light"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        
+        <div class="col-lg-2 col-md-6 mb-4">
+          <h6 class="text-primary mb-3">Quick Links</h6>
+          <ul class="list-unstyled">
+            <li><a routerLink="/" class="text-light text-decoration-none">Home</a></li>
+            <li><a routerLink="/properties" class="text-light text-decoration-none">Properties</a></li>
+            <li><a routerLink="/about" class="text-light text-decoration-none">About Us</a></li>
+            <li><a routerLink="/contact" class="text-light text-decoration-none">Contact</a></li>
+          </ul>
+        </div>
+        
+        <div class="col-lg-2 col-md-6 mb-4">
+          <h6 class="text-primary mb-3">Services</h6>
+          <ul class="list-unstyled">
+            <li><a href="#" class="text-light text-decoration-none">Buy Property</a></li>
+            <li><a href="#" class="text-light text-decoration-none">Rent Property</a></li>
+            <li><a href="#" class="text-light text-decoration-none">Sell Property</a></li>
+            <li><a href="#" class="text-light text-decoration-none">Property Valuation</a></li>
+          </ul>
+        </div>
+        
+        <div class="col-lg-4 mb-4">
+          <h6 class="text-primary mb-3">Contact Info</h6>
+          <div class="contact-info">
+            <p class="text-light mb-2">
+              <i class="fa fa-map-marker-alt me-2"></i>
+              123 Business District, Mumbai, Maharashtra 400001
+            </p>
+            <p class="text-light mb-2">
+              <i class="fa fa-phone me-2"></i>
+              +91 98765 43210
+            </p>
+            <p class="text-light mb-2">
+              <i class="fa fa-envelope me-2"></i>
+              info@makaan.com
+            </p>
+          </div>
+        </div>
+      </div>
+      
+      <hr class="my-4">
+      
+      <div class="row align-items-center">
+        <div class="col-md-6">
+          <p class="text-light mb-0">© {{ currentYear }} Makaan Real Estate. All rights reserved.</p>
+        </div>
+        <div class="col-md-6 text-end">
+          <a href="#" class="text-light text-decoration-none me-3">Privacy Policy</a>
+          <a href="#" class="text-light text-decoration-none">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>

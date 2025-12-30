@@ -1,0 +1,109 @@
+<div class="manage-properties-container">
+  <div class="page-header">
+    <div class="header-content">
+      <h2><i class="fas fa-building"></i> Manage Properties</h2>
+      <p>View and manage all your listed properties</p>
+    </div>
+    <button class="btn btn-primary" (click)="router.navigate(['/seller/add-property'])">
+      <i class="fas fa-plus"></i> Add New Property
+    </button>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters-section">
+    <div class="row">
+      <div class="col-md-6">
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input 
+            type="text" 
+            class="form-control" 
+            placeholder="Search properties..."
+            [(ngModel)]="searchTerm"
+            (input)="onSearchChange()">
+        </div>
+      </div>
+      <div class="col-md-3">
+        <select 
+          class="form-control" 
+          [(ngModel)]="filterStatus"
+          (change)="onStatusChange()">
+          <option *ngFor="let option of statusOptions" [value]="option.value">
+            {{option.label}}
+          </option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <div class="results-count">
+          {{filteredProperties.length}} Properties Found
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Loading State -->
+  <div class="loading-container" *ngIf="isLoading">
+    <div class="spinner-border text-primary" role="status">
+      <span class="sr-only">Loading...</span>
+    </div>
+    <p>Loading your properties...</p>
+  </div>
+
+  <!-- Properties List -->
+  <div class="properties-grid" *ngIf="!isLoading">
+    <div class="property-card" *ngFor="let property of filteredProperties">
+      <div class="property-image">
+        <img [src]="property.images?.[0] || '/assets/images/default-property.jpg'" 
+             [alt]="property.title">
+        <div class="status-badge" [class]="getStatusBadgeClass(property.status)">
+          {{property.status | titlecase}}
+        </div>
+      </div>
+      
+      <div class="property-content">
+        <h4>{{property.title}}</h4>
+        <p class="property-location">
+          <i class="fas fa-map-marker-alt"></i> {{property.city}}
+        </p>
+        <p class="property-details">
+          <span><i class="fas fa-bed"></i> {{property.bedrooms}} BHK</span>
+          <span><i class="fas fa-bath"></i> {{property.bathrooms}} Bath</span>
+          <span><i class="fas fa-ruler-combined"></i> {{property.area}} sq ft</span>
+        </p>
+        <div class="property-price">
+          {{formatCurrency(property.price)}}
+        </div>
+      </div>
+      
+      <div class="property-actions">
+        <button class="btn btn-sm btn-outline-primary" (click)="editProperty(property.id)">
+          <i class="fas fa-edit"></i> Edit
+        </button>
+        <button 
+          class="btn btn-sm" 
+          [class]="property.status === 'active' ? 'btn-outline-warning' : 'btn-outline-success'"
+          (click)="togglePropertyStatus(property)">
+          <i class="fas" [class]="property.status === 'active' ? 'fa-pause' : 'fa-play'"></i>
+          {{property.status === 'active' ? 'Deactivate' : 'Activate'}}
+        </button>
+        <button class="btn btn-sm btn-outline-danger" (click)="deleteProperty(property.id)">
+          <i class="fas fa-trash"></i> Delete
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-state" *ngIf="!isLoading && filteredProperties.length === 0">
+    <i class="fas fa-home"></i>
+    <h3>No Properties Found</h3>
+    <p *ngIf="searchTerm || filterStatus !== 'all'">
+      Try adjusting your search or filter criteria.
+    </p>
+    <p *ngIf="!searchTerm && filterStatus === 'all'">
+      You haven't listed any properties yet.
+    </p>
+    <button class="btn btn-primary" (click)="router.navigate(['/seller/add-property'])">
+      <i class="fas fa-plus"></i> Add Your First Property
+    </button>
+  </div>
+</div>

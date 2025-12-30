@@ -1,0 +1,34 @@
+.property-list {
+  .property-item {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    padding: 20px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    .property-info {
+      h4 {
+        margin: 0 0 5px 0;
+        color: #333;
+      }
+      
+      p {
+        margin: 0;
+        color: #666;
+        font-size: 14px;
+      }
+    }
+    
+    .property-actions {
+      display: flex;
+      gap: 10px;
+      
+      .btn {
+        padding: 8px 12px;
+      }
+    }
+  }
+}

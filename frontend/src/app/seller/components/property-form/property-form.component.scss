@@ -1,0 +1,35 @@
+.form-group {
+  margin-bottom: 20px;
+  
+  label {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+    display: block;
+  }
+  
+  .form-control {
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    padding: 12px 15px;
+    
+    &:focus {
+      border-color: #FF6922;
+      box-shadow: 0 0 0 0.2rem rgba(255, 105, 34, 0.25);
+    }
+  }
+}
+
+.form-actions {
+  margin-top: 30px;
+  
+  .btn-primary {
+    background-color: #FF6922;
+    border-color: #FF6922;
+    padding: 12px 30px;
+    
+    &:hover {
+      background-color: #e55a1e;
+    }
+  }
+}

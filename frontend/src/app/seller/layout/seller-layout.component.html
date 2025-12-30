@@ -1,0 +1,90 @@
+<div class="seller-layout">
+  <!-- Top Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+    <div class="container-fluid">
+      <!-- Brand -->
+      <a class="navbar-brand d-flex align-items-center" routerLink="/">
+        <img src="assets/makaan/images/icons/icon-deal.png" alt="Makaan" style="width: 30px; height: 30px;" class="me-2">
+        <span class="text-primary fw-bold">Makaan</span>
+        <span class="badge bg-info ms-2">Seller</span>
+      </a>
+      
+      <!-- Mobile Toggle -->
+      <button class="btn btn-outline-primary d-lg-none" (click)="toggleSidebar()">
+        <i class="fa fa-bars"></i>
+      </button>
+      
+      <!-- User Info -->
+      <div class="navbar-nav ms-auto">
+        <!-- Approval Status -->
+        <div class="nav-item me-3 d-flex align-items-center">
+          <span class="badge" [class]="'bg-' + getApprovalStatusClass()">
+            {{ getApprovalStatusText() }}
+          </span>
+        </div>
+        
+        <!-- User Profile -->
+        <div class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" data-bs-toggle="dropdown">
+            <img *ngIf="seller?.avatar" [src]="seller?.avatar" class="rounded-circle me-2" style="width: 32px; height: 32px;">
+            <i *ngIf="!seller?.avatar" class="fa fa-user-tie me-2 text-primary" style="font-size: 32px;"></i>
+            <span>{{ seller?.firstName }} {{ seller?.lastName }}</span>
+          </a>
+          <ul class="dropdown-menu">
+            <li><h6 class="dropdown-header">{{ seller?.businessInfo?.companyName }}</h6></li>
+            <li><a class="dropdown-item" routerLink="/seller/profile"><i class="fa fa-user me-2"></i>Profile</a></li>
+            <li><a class="dropdown-item" routerLink="/seller/documents"><i class="fa fa-folder me-2"></i>Documents</a></li>
+            <li><a class="dropdown-item" href="#"><i class="fa fa-cog me-2"></i>Settings</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" (click)="onLogout()"><i class="fa fa-sign-out-alt me-2"></i>Logout</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+  
+  <div class="container-fluid">
+    <div class="row">
+      <!-- Sidebar -->
+      <nav class="col-lg-2 d-lg-block sidebar" [class.collapsed]="sidebarCollapsed">
+        <div class="sidebar-sticky">
+          <ul class="nav flex-column">
+            <li class="nav-item" *ngFor="let item of navigationItems">
+              <a class="nav-link" 
+                 [routerLink]="item.route" 
+                 routerLinkActive="active"
+                 [routerLinkActiveOptions]="{exact: true}"
+                 [class]="item.color ? 'text-' + item.color : ''">
+                <i class="fa" [class]="item.icon"></i>
+                <span class="nav-text">{{ item.label }}</span>
+                <span *ngIf="item.badge && item.badge > 0" class="badge bg-primary ms-auto">{{ item.badge }}</span>
+              </a>
+            </li>
+          </ul>
+          
+          <!-- Seller Stats -->
+          <div class="sidebar-stats mt-4 p-3">
+            <h6 class="text-white-50 mb-3">Quick Stats</h6>
+            <div class="stat-item mb-2">
+              <small class="text-white-50">Properties Listed</small>
+              <div class="text-white fw-bold">{{ seller?.properties?.length || 0 }}</div>
+            </div>
+            <div class="stat-item mb-2">
+              <small class="text-white-50">Total Earnings</small>
+              <div class="text-white fw-bold">{{ seller?.totalEarnings | indianCurrency:'short' }}</div>
+            </div>
+            <div class="stat-item">
+              <small class="text-white-50">Commission Rate</small>
+              <div class="text-white fw-bold">{{ seller?.commission || 0 }}%</div>
+            </div>
+          </div>
+        </div>
+      </nav>
+      
+      <!-- Main Content -->
+      <main class="col-lg-10 ms-sm-auto px-4 main-content">
+        <router-outlet></router-outlet>
+      </main>
+    </div>
+  </div>
+</div>

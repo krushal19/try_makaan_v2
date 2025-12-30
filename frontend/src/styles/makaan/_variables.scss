@@ -1,0 +1,106 @@
+// Makaan Brand Colors
+$makaan-primary: #00B98E;
+$makaan-secondary: #FF6922;
+$makaan-dark: #0F172B;
+$makaan-light: #F8F9FA;
+
+// Extended Color Palette
+$makaan-success: #28A745;
+$makaan-info: #17A2B8;
+$makaan-warning: #FFC107;
+$makaan-danger: #DC3545;
+
+// Typography
+$makaan-font-heebo: 'Heebo', sans-serif;
+$makaan-font-inter: 'Inter', sans-serif;
+
+// Font Weights
+$makaan-font-weight-light: 300;
+$makaan-font-weight-normal: 400;
+$makaan-font-weight-medium: 500;
+$makaan-font-weight-semibold: 600;
+$makaan-font-weight-bold: 700;
+$makaan-font-weight-extrabold: 800;
+
+// Font Sizes
+$makaan-font-size-xs: 0.75rem;
+$makaan-font-size-sm: 0.875rem;
+$makaan-font-size-base: 1rem;
+$makaan-font-size-lg: 1.125rem;
+$makaan-font-size-xl: 1.25rem;
+$makaan-font-size-2xl: 1.5rem;
+$makaan-font-size-3xl: 1.875rem;
+$makaan-font-size-4xl: 2.25rem;
+
+// Shadows
+$makaan-shadow-light: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+$makaan-shadow-medium: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+$makaan-shadow-heavy: 0 1rem 3rem rgba(0, 0, 0, 0.175);
+
+// Border Radius
+$makaan-border-radius: 0.375rem;
+$makaan-border-radius-sm: 0.25rem;
+$makaan-border-radius-lg: 0.5rem;
+$makaan-border-radius-xl: 0.75rem;
+$makaan-border-radius-2xl: 1rem;
+$makaan-border-radius-full: 50%;
+
+// Spacing
+$makaan-spacer: 1rem;
+$makaan-spacer-xs: 0.25rem;
+$makaan-spacer-sm: 0.5rem;
+$makaan-spacer-lg: 1.5rem;
+$makaan-spacer-xl: 3rem;
+$makaan-spacer-2xl: 4rem;
+$makaan-spacer-3xl: 6rem;
+
+// Breakpoints
+$makaan-breakpoint-xs: 0;
+$makaan-breakpoint-sm: 576px;
+$makaan-breakpoint-md: 768px;
+$makaan-breakpoint-lg: 992px;
+$makaan-breakpoint-xl: 1200px;
+$makaan-breakpoint-xxl: 1400px;
+
+// Z-Index Scale
+$makaan-z-index-dropdown: 1000;
+$makaan-z-index-sticky: 1020;
+$makaan-z-index-fixed: 1030;
+$makaan-z-index-modal-backdrop: 1040;
+$makaan-z-index-modal: 1050;
+$makaan-z-index-popover: 1060;
+$makaan-z-index-tooltip: 1070;
+
+// Borders
+$makaan-border-width: 1px;
+$makaan-border-color: #dee2e6;
+$makaan-border-dashed: 1px dashed #dee2e6;
+
+// Transitions
+$makaan-transition-base: all 0.3s ease;
+$makaan-transition-fast: all 0.15s ease;
+$makaan-transition-slow: all 0.5s ease;
+
+// Component Specific Variables
+$makaan-navbar-height: 76px;
+$makaan-footer-height: 200px;
+$makaan-sidebar-width: 280px;
+$makaan-sidebar-collapsed-width: 60px;
+
+// Property Card Variables
+$makaan-property-card-height: 400px;
+$makaan-property-image-height: 200px;
+
+// Form Variables
+$makaan-input-height: 48px;
+$makaan-input-padding-x: 16px;
+$makaan-input-padding-y: 12px;
+
+// Button Variables
+$makaan-btn-padding-x: 24px;
+$makaan-btn-padding-y: 12px;
+$makaan-btn-font-weight: 600;
+
+// Currency Variables (Indian Rupee)
+$makaan-currency-symbol: '₹';
+$makaan-currency-color: $makaan-primary;

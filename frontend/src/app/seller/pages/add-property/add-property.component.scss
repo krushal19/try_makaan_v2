@@ -1,0 +1,151 @@
+.add-property-container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.page-header {
+  margin-bottom: 30px;
+  
+  h2 {
+    color: #FF6922;
+    font-weight: 600;
+    margin-bottom: 5px;
+    
+    i {
+      margin-right: 10px;
+    }
+  }
+  
+  p {
+    color: #6c757d;
+    margin: 0;
+  }
+}
+
+.property-form-card {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  padding: 30px;
+}
+
+.form-section {
+  margin-bottom: 30px;
+  
+  h4 {
+    color: #333;
+    font-weight: 600;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f8f9fa;
+  }
+}
+
+.form-group {
+  margin-bottom: 20px;
+  
+  label {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+    display: block;
+  }
+  
+  .form-control {
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    padding: 12px 15px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    
+    &:focus {
+      border-color: #FF6922;
+      box-shadow: 0 0 0 0.2rem rgba(255, 105, 34, 0.25);
+    }
+    
+    &.is-invalid {
+      border-color: #dc3545;
+    }
+  }
+  
+  .form-text {
+    font-size: 12px;
+    margin-top: 5px;
+  }
+  
+  .invalid-feedback {
+    display: block;
+    color: #dc3545;
+    font-size: 12px;
+    margin-top: 5px;
+  }
+}
+
+.form-actions {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 2px solid #f8f9fa;
+  text-align: right;
+  
+  .btn {
+    padding: 12px 30px;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    
+    &.btn-primary {
+      background-color: #FF6922;
+      border-color: #FF6922;
+      
+      &:hover {
+        background-color: #e55a1e;
+        border-color: #e55a1e;
+      }
+      
+      &:disabled {
+        background-color: #6c757d;
+        border-color: #6c757d;
+      }
+    }
+    
+    &.btn-secondary {
+      background-color: #6c757d;
+      border-color: #6c757d;
+      
+      &:hover {
+        background-color: #5a6268;
+        border-color: #5a6268;
+      }
+    }
+  }
+}
+
+.row {
+  margin-left: -10px;
+  margin-right: -10px;
+  
+  [class*="col-"] {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .add-property-container {
+    padding: 15px;
+  }
+  
+  .property-form-card {
+    padding: 20px;
+  }
+  
+  .form-actions {
+    text-align: center;
+    
+    .btn {
+      width: 100%;
+      margin-bottom: 10px;
+    }
+  }
+}

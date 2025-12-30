@@ -1,0 +1,61 @@
+<div class="customer-layout">
+  <!-- Top Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+    <div class="container-fluid">
+      <!-- Brand -->
+      <a class="navbar-brand d-flex align-items-center" routerLink="/">
+        <img src="assets/makaan/images/icons/icon-deal.png" alt="Makaan" style="width: 30px; height: 30px;" class="me-2">
+        <span class="text-primary fw-bold">Makaan</span>
+      </a>
+      
+      <!-- Mobile Toggle -->
+      <button class="btn btn-outline-primary d-lg-none" (click)="toggleSidebar()">
+        <i class="fa fa-bars"></i>
+      </button>
+      
+      <!-- User Info -->
+      <div class="navbar-nav ms-auto">
+        <div class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" data-bs-toggle="dropdown">
+            <img *ngIf="customer?.avatar" [src]="customer?.avatar" class="rounded-circle me-2" style="width: 32px; height: 32px;">
+            <i *ngIf="!customer?.avatar" class="fa fa-user-circle me-2 text-primary" style="font-size: 32px;"></i>
+            <span>{{ customer?.firstName }} {{ customer?.lastName }}</span>
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" routerLink="/customer/profile"><i class="fa fa-user me-2"></i>Profile</a></li>
+            <li><a class="dropdown-item" href="#"><i class="fa fa-cog me-2"></i>Settings</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" (click)="onLogout()"><i class="fa fa-sign-out-alt me-2"></i>Logout</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+  
+  <div class="container-fluid">
+    <div class="row">
+      <!-- Sidebar -->
+      <nav class="col-lg-2 d-lg-block sidebar" [class.collapsed]="sidebarCollapsed">
+        <div class="sidebar-sticky">
+          <ul class="nav flex-column">
+            <li class="nav-item" *ngFor="let item of navigationItems">
+              <a class="nav-link" 
+                 [routerLink]="item.route" 
+                 routerLinkActive="active"
+                 [routerLinkActiveOptions]="{exact: true}">
+                <i class="fa" [class]="item.icon"></i>
+                <span class="nav-text">{{ item.label }}</span>
+                <span *ngIf="item.badge && item.badge > 0" class="badge bg-primary ms-auto">{{ item.badge }}</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+      
+      <!-- Main Content -->
+      <main class="col-lg-10 ms-sm-auto px-4 main-content">
+        <router-outlet></router-outlet>
+      </main>
+    </div>
+  </div>
+</div>

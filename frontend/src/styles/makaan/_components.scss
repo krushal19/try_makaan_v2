@@ -1,0 +1,369 @@
+// Makaan Component Styles
+
+// Navbar Component
+.makaan-navbar {
+  box-shadow: $makaan-shadow-light;
+  
+  .navbar-brand {
+    h1 {
+      color: $makaan-primary;
+      font-family: $makaan-font-inter;
+      font-weight: $makaan-font-weight-extrabold;
+    }
+  }
+  
+  .nav-link {
+    font-family: $makaan-font-heebo;
+    font-weight: $makaan-font-weight-medium;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+    
+    &:hover,
+    &.active {
+      color: $makaan-primary !important;
+    }
+  }
+  
+  .dropdown-menu {
+    border: none;
+    box-shadow: $makaan-shadow-medium;
+    border-radius: $makaan-border-radius;
+  }
+}
+
+// Property Card Component
+.makaan-property-card {
+  @include property-card();
+  
+  .property-badge {
+    font-size: $makaan-font-size-sm;
+    font-weight: $makaan-font-weight-medium;
+    border-radius: $makaan-border-radius-full;
+  }
+  
+  .property-type {
+    font-size: $makaan-font-size-sm;
+    font-weight: $makaan-font-weight-medium;
+    border-radius: $makaan-border-radius-full $makaan-border-radius-full 0 0;
+  }
+  
+  .border-top {
+    border-top: $makaan-border-dashed !important;
+  }
+  
+  .border-end {
+    border-right: $makaan-border-dashed !important;
+  }
+}
+
+// Category Card Component
+.makaan-category-card {
+  @include hover-lift();
+  
+  &:hover {
+    background: $makaan-primary !important;
+    border-color: transparent !important;
+    
+    * {
+      color: white !important;
+    }
+  }
+  
+  .category-icon img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+  }
+}
+
+// Footer Component
+.makaan-footer {
+  .btn-social {
+    transition: $makaan-transition-base;
+    
+    &:hover {
+      color: $makaan-primary !important;
+      border-color: $makaan-light !important;
+      transform: translateY(-2px);
+    }
+  }
+  
+  .btn-link {
+    transition: $makaan-transition-base;
+    
+    &:hover {
+      letter-spacing: 1px;
+      color: $makaan-primary !important;
+    }
+  }
+}
+
+// Spinner Component
+.makaan-spinner {
+  @include flex-center();
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(white, 0.9);
+  z-index: $makaan-z-index-modal;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease-out, visibility 0s linear 0.5s;
+  
+  &.show {
+    transition: opacity 0.5s ease-out, visibility 0s linear 0s;
+    visibility: visible;
+    opacity: 1;
+  }
+  
+  .spinner-content {
+    text-align: center;
+    
+    .spinner-border {
+      @include loading-spinner(3rem, $makaan-primary);
+    }
+  }
+}
+
+// Search Filter Component
+.makaan-search {
+  .form-control,
+  .form-select {
+    @include makaan-input();
+  }
+  
+  .btn-search {
+    @include makaan-button($makaan-dark);
+    border-radius: $makaan-border-radius;
+    
+    &:hover {
+      background: $makaan-primary;
+      border-color: $makaan-primary;
+      transform: translateY(-2px);
+    }
+  }
+}
+
+// Stats Widget Component
+.stats-widget {
+  @include makaan-card();
+  @include hover-lift();
+  
+  .stats-icon {
+    @include icon-circle();
+  }
+  
+  .stats-number {
+    font-size: $makaan-font-size-3xl;
+    font-weight: $makaan-font-weight-bold;
+    font-family: $makaan-font-inter;
+  }
+  
+  .stats-label {
+    font-size: $makaan-font-size-sm;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+}
+
+// Form Components
+.makaan-form {
+  .form-control,
+  .form-select {
+    @include makaan-input();
+  }
+  
+  .form-check-input {
+    &:checked {
+      background-color: $makaan-primary;
+      border-color: $makaan-primary;
+    }
+    
+    &:focus {
+      box-shadow: 0 0 0 0.2rem rgba($makaan-primary, 0.25);
+    }
+  }
+  
+  .btn-primary {
+    @include makaan-button();
+  }
+  
+  .btn-secondary {
+    @include makaan-button($makaan-secondary);
+  }
+}
+
+// Table Components
+.makaan-table {
+  background: white;
+  border-radius: $makaan-border-radius-lg;
+  overflow: hidden;
+  box-shadow: $makaan-shadow-light;
+  
+  thead th {
+    @include gradient-bg($makaan-primary, darken($makaan-primary, 10%));
+    color: white;
+    border: none;
+    font-weight: $makaan-font-weight-semibold;
+    text-transform: uppercase;
+    font-size: $makaan-font-size-sm;
+    letter-spacing: 0.5px;
+  }
+  
+  tbody tr {
+    transition: $makaan-transition-base;
+    
+    &:hover {
+      background-color: rgba($makaan-primary, 0.05);
+      transform: scale(1.01);
+    }
+  }
+  
+  td {
+    border-color: $makaan-border-color;
+    vertical-align: middle;
+  }
+}
+
+// Badge Components
+.makaan-badge {
+  @include makaan-badge();
+  
+  &.badge-success {
+    @include makaan-badge($makaan-success);
+  }
+  
+  &.badge-warning {
+    @include makaan-badge($makaan-warning);
+  }
+  
+  &.badge-danger {
+    @include makaan-badge($makaan-danger);
+  }
+  
+  &.badge-info {
+    @include makaan-badge($makaan-info);
+  }
+}
+
+// Currency Display
+.currency-display {
+  @include currency-display();
+}
+
+// Status Badges
+.status-badge {
+  &.status-active,
+  &.status-approved,
+  &.status-sold {
+    @include status-badge('active');
+  }
+  
+  &.status-pending,
+  &.status-draft {
+    @include status-badge('pending');
+  }
+  
+  &.status-rejected,
+  &.status-suspended {
+    @include status-badge('rejected');
+  }
+  
+  &.status-inactive {
+    @include status-badge('inactive');
+  }
+}
+
+// Activity Timeline
+.activity-timeline {
+  .activity-item {
+    display: flex;
+    align-items: start;
+    margin-bottom: $makaan-spacer;
+    padding-bottom: $makaan-spacer;
+    border-bottom: $makaan-border-dashed;
+    
+    &:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    
+    .activity-icon {
+      @include icon-circle(40px);
+      margin-right: $makaan-spacer;
+      flex-shrink: 0;
+    }
+    
+    .activity-content {
+      flex-grow: 1;
+    }
+  }
+}
+
+// Quick Action Cards
+.quick-action-card {
+  @include hover-lift();
+  cursor: pointer;
+  border: 2px solid $makaan-border-color;
+  
+  &:hover {
+    border-color: $makaan-primary !important;
+  }
+  
+  .action-icon {
+    @include icon-circle();
+  }
+}
+
+// Empty State
+.empty-state {
+  @include flex-center(column);
+  padding: $makaan-spacer-3xl $makaan-spacer;
+  text-align: center;
+  
+  i {
+    color: lighten($makaan-dark, 40%);
+    margin-bottom: $makaan-spacer-lg;
+  }
+  
+  h4 {
+    color: lighten($makaan-dark, 20%);
+    margin-bottom: $makaan-spacer;
+  }
+  
+  p {
+    color: lighten($makaan-dark, 30%);
+    margin-bottom: $makaan-spacer-lg;
+  }
+}
+
+// Responsive Utilities
+@include respond-to(xs) {
+  .makaan-property-card {
+    margin-bottom: $makaan-spacer-lg;
+  }
+  
+  .makaan-category-card {
+    margin-bottom: $makaan-spacer;
+  }
+  
+  .stats-widget {
+    margin-bottom: $makaan-spacer;
+  }
+}
+
+@include respond-to(md) {
+  .makaan-navbar {
+    .nav-link {
+      margin-right: 0;
+      padding: 10px 0;
+    }
+    
+    .navbar-nav {
+      border-top: 1px solid #EEEEEE;
+    }
+  }
+}

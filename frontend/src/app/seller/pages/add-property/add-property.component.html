@@ -1,0 +1,176 @@
+<div class="add-property-container">
+  <div class="page-header">
+    <h2><i class="fas fa-plus-circle"></i> Add New Property</h2>
+    <p>List your property for rent or sale</p>
+  </div>
+
+  <div class="property-form-card">
+    <form [formGroup]="propertyForm" (ngSubmit)="onSubmit()">
+      <!-- Basic Information -->
+      <div class="form-section">
+        <h4>Basic Information</h4>
+        <div class="row">
+          <div class="col-md-12">
+            <div class="form-group">
+              <label for="title">Property Title *</label>
+              <input 
+                type="text" 
+                id="title"
+                class="form-control" 
+                formControlName="title"
+                placeholder="e.g., 3BHK Apartment in Bandra West">
+              <div class="invalid-feedback" *ngIf="propertyForm.get('title')?.invalid && propertyForm.get('title')?.touched">
+                Property title is required (minimum 10 characters)
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-md-6">
+            <div class="form-group">
+              <label for="type">Property Type *</label>
+              <select id="type" class="form-control" formControlName="type">
+                <option value="">Select Type</option>
+                <option *ngFor="let type of propertyTypes" [value]="type">{{type}}</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="col-md-6">
+            <div class="form-group">
+              <label for="price">Price (₹) *</label>
+              <input 
+                type="number" 
+                id="price"
+                class="form-control" 
+                formControlName="price"
+                placeholder="Enter price in rupees">
+              <small class="form-text text-muted">
+                Current: {{formatCurrency(propertyForm.get('price')?.value || 0)}}
+              </small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Property Details -->
+      <div class="form-section">
+        <h4>Property Details</h4>
+        <div class="row">
+          <div class="col-md-4">
+            <div class="form-group">
+              <label for="area">Area (sq ft) *</label>
+              <input 
+                type="number" 
+                id="area"
+                class="form-control" 
+                formControlName="area"
+                placeholder="e.g., 1200">
+            </div>
+          </div>
+          
+          <div class="col-md-4">
+            <div class="form-group">
+              <label for="bedrooms">Bedrooms *</label>
+              <select id="bedrooms" class="form-control" formControlName="bedrooms">
+                <option value="">Select</option>
+                <option value="1">1 BHK</option>
+                <option value="2">2 BHK</option>
+                <option value="3">3 BHK</option>
+                <option value="4">4 BHK</option>
+                <option value="5">5+ BHK</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="col-md-4">
+            <div class="form-group">
+              <label for="bathrooms">Bathrooms *</label>
+              <select id="bathrooms" class="form-control" formControlName="bathrooms">
+                <option value="">Select</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4+</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Location -->
+      <div class="form-section">
+        <h4>Location</h4>
+        <div class="row">
+          <div class="col-md-6">
+            <div class="form-group">
+              <label for="city">City *</label>
+              <select id="city" class="form-control" formControlName="city">
+                <option value="">Select City</option>
+                <option *ngFor="let city of cities" [value]="city">{{city}}</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="col-md-12">
+            <div class="form-group">
+              <label for="address">Full Address *</label>
+              <textarea 
+                id="address"
+                class="form-control" 
+                formControlName="address"
+                rows="3"
+                placeholder="Enter complete address with landmarks"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Description & Amenities -->
+      <div class="form-section">
+        <h4>Description & Amenities</h4>
+        <div class="row">
+          <div class="col-md-12">
+            <div class="form-group">
+              <label for="description">Property Description *</label>
+              <textarea 
+                id="description"
+                class="form-control" 
+                formControlName="description"
+                rows="4"
+                placeholder="Describe your property in detail (minimum 50 characters)"></textarea>
+            </div>
+          </div>
+          
+          <div class="col-md-12">
+            <div class="form-group">
+              <label for="amenities">Amenities</label>
+              <textarea 
+                id="amenities"
+                class="form-control" 
+                formControlName="amenities"
+                rows="3"
+                placeholder="e.g., Swimming Pool, Gym, Parking, Security, etc."></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="form-actions">
+        <button 
+          type="button" 
+          class="btn btn-secondary me-3"
+          (click)="router.navigate(['/seller/dashboard'])">
+          Cancel
+        </button>
+        <button 
+          type="submit" 
+          class="btn btn-primary"
+          [disabled]="propertyForm.invalid || isSubmitting">
+          <i class="fas fa-spinner fa-spin" *ngIf="isSubmitting"></i>
+          {{isSubmitting ? 'Adding Property...' : 'Add Property'}}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

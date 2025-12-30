@@ -1,0 +1,152 @@
+.new-agreement-container {
+  padding: 20px;
+}
+
+.page-header {
+  margin-bottom: 30px;
+  
+  h2 {
+    color: #00B98E;
+    font-weight: 700;
+    margin-bottom: 5px;
+    
+    i {
+      margin-right: 10px;
+    }
+  }
+  
+  p {
+    color: #6c757d;
+    margin-bottom: 0;
+  }
+}
+
+.agreement-form-card {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  padding: 30px;
+}
+
+.form-section {
+  margin-bottom: 30px;
+  
+  h4 {
+    color: #333;
+    font-weight: 600;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f8f9fa;
+    
+    i {
+      color: #00B98E;
+      margin-right: 10px;
+    }
+  }
+}
+
+.form-group {
+  margin-bottom: 20px;
+  
+  label {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+    display: block;
+  }
+  
+  .form-control {
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    padding: 12px 15px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    
+    &:focus {
+      border-color: #00B98E;
+      box-shadow: 0 0 0 0.2rem rgba(0, 185, 142, 0.25);
+    }
+    
+    &.is-invalid {
+      border-color: #dc3545;
+    }
+  }
+  
+  .invalid-feedback {
+    display: block;
+    font-size: 12px;
+    margin-top: 5px;
+  }
+}
+
+.form-actions {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 2px solid #f8f9fa;
+  text-align: right;
+  
+  .btn {
+    padding: 12px 25px;
+    font-weight: 600;
+    border-radius: 8px;
+    
+    i {
+      margin-right: 8px;
+    }
+  }
+  
+  .btn-primary {
+    background: linear-gradient(135deg, #00B98E 0%, #FF6922 100%);
+    border: none;
+    
+    &:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 185, 142, 0.3);
+    }
+    
+    &:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+  }
+  
+  .btn-secondary {
+    background-color: #6c757d;
+    border-color: #6c757d;
+    
+    &:hover {
+      background-color: #5a6268;
+      border-color: #545b62;
+    }
+  }
+}
+
+.alert {
+  border-radius: 8px;
+  border: none;
+  margin-bottom: 20px;
+  
+  i {
+    margin-right: 8px;
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .new-agreement-container {
+    padding: 10px;
+  }
+  
+  .agreement-form-card {
+    padding: 20px;
+  }
+  
+  .form-actions {
+    text-align: center;
+    
+    .btn {
+      width: 100%;
+      margin-bottom: 10px;
+    }
+  }
+}

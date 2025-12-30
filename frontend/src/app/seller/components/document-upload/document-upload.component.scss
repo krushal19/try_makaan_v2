@@ -1,0 +1,54 @@
+.document-upload {
+  .upload-area {
+    border: 2px dashed #ddd;
+    border-radius: 8px;
+    padding: 40px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      border-color: #FF6922;
+      background-color: #fff5f0;
+    }
+    
+    i {
+      font-size: 48px;
+      color: #FF6922;
+      margin-bottom: 15px;
+    }
+    
+    p {
+      margin: 0;
+      color: #666;
+      font-weight: 500;
+    }
+  }
+  
+  .uploaded-files {
+    margin-top: 20px;
+    
+    .file-item {
+      display: flex;
+      align-items: center;
+      padding: 10px;
+      background: #f8f9fa;
+      border-radius: 5px;
+      margin-bottom: 10px;
+      
+      i {
+        margin-right: 10px;
+        color: #FF6922;
+      }
+      
+      span {
+        flex: 1;
+        font-size: 14px;
+      }
+      
+      .btn {
+        margin-left: 10px;
+      }
+    }
+  }
+}

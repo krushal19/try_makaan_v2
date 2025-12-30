@@ -1,0 +1,116 @@
+<div class="admin-login-page">
+  <div class="login-container">
+    <div class="login-card">
+      <!-- Header -->
+      <div class="login-header text-center mb-4">
+        <div class="brand-logo mb-3">
+          <img src="assets/makaan/images/icons/icon-deal.png" alt="Makaan" class="logo-img">
+          <h2 class="brand-name">Makaan</h2>
+          <span class="admin-badge">Admin Panel</span>
+        </div>
+        <h4 class="login-title">Administrator Login</h4>
+        <p class="login-subtitle text-muted">Sign in to access the admin dashboard</p>
+      </div>
+      
+      <!-- Error Alert -->
+      <div *ngIf="error" class="alert alert-danger" role="alert">
+        <i class="fa fa-exclamation-triangle me-2"></i>{{ error }}
+      </div>
+      
+      <!-- Login Form -->
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <!-- Username Field -->
+        <div class="form-group mb-3">
+          <label for="username" class="form-label">Username</label>
+          <div class="input-group">
+            <span class="input-group-text">
+              <i class="fa fa-user"></i>
+            </span>
+            <input type="text" 
+                   id="username" 
+                   class="form-control" 
+                   formControlName="username"
+                   [class.is-invalid]="isFieldInvalid('username')"
+                   placeholder="Enter username"
+                   autocomplete="username">
+          </div>
+          <div *ngIf="isFieldInvalid('username')" class="invalid-feedback">
+            Username is required
+          </div>
+        </div>
+        
+        <!-- Password Field -->
+        <div class="form-group mb-3">
+          <label for="password" class="form-label">Password</label>
+          <div class="input-group">
+            <span class="input-group-text">
+              <i class="fa fa-lock"></i>
+            </span>
+            <input [type]="showPassword ? 'text' : 'password'" 
+                   id="password" 
+                   class="form-control" 
+                   formControlName="password"
+                   [class.is-invalid]="isFieldInvalid('password')"
+                   placeholder="Enter password"
+                   autocomplete="current-password">
+            <button type="button" 
+                    class="btn btn-outline-secondary" 
+                    (click)="togglePasswordVisibility()">
+              <i class="fa" [class]="showPassword ? 'fa-eye-slash' : 'fa-eye'"></i>
+            </button>
+          </div>
+          <div *ngIf="isFieldInvalid('password')" class="invalid-feedback">
+            Password is required
+          </div>
+        </div>
+        
+        <!-- Remember Me -->
+        <div class="form-group mb-4">
+          <div class="form-check">
+            <input class="form-check-input" 
+                   type="checkbox" 
+                   id="rememberMe" 
+                   formControlName="rememberMe">
+            <label class="form-check-label" for="rememberMe">
+              Remember me for 30 days
+            </label>
+          </div>
+        </div>
+        
+        <!-- Login Button -->
+        <div class="form-group mb-4">
+          <button type="submit" 
+                  class="btn btn-primary w-100 login-btn"
+                  [disabled]="loginForm.invalid || loading">
+            <i *ngIf="loading" class="fa fa-spinner fa-spin me-2"></i>
+            <i *ngIf="!loading" class="fa fa-sign-in-alt me-2"></i>
+            {{ loading ? 'Signing In...' : 'Sign In' }}
+          </button>
+        </div>
+      </form>
+      
+      <!-- Footer -->
+      <div class="login-footer text-center">
+        <div class="security-info mb-3">
+          <small class="text-muted">
+            <i class="fa fa-shield-alt me-1"></i>
+            Secure admin access with session monitoring
+          </small>
+        </div>
+        
+        <div class="default-credentials">
+          <small class="text-info">
+            <strong>Default Credentials:</strong><br>
+            Username: admin | Password: 123
+          </small>
+        </div>
+        
+        <div class="copyright mt-3">
+          <small class="text-muted">
+            © {{ currentYear }} Makaan Real Estate. All rights reserved.
+          </small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
